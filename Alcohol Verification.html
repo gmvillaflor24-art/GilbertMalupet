@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alcohol Eligibility</title>
+    <style>
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <input type="number" id="age" placeholder="Enter your age">
+    <button onclick="checkEligibility()">Check</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+    function checkEligibility() {
+        let age = document.getElementById("age").value;
+        let result = document.getElementById("result");
+
+        if (age >= 18) {
+            alert ("You are eligible to purchase alcohol.");
+        } else {
+            alert ("You are not eligible to purchase alcohol.");
+        }
+    }
+</script>
+
+</body>
+</html>

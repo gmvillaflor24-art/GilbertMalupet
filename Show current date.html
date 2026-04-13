@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Show Current Date</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+            margin-top: 100px;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #date {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Show Current Date</h2>
+
+<button onclick="showDate()">Show Date</button>
+
+<p id="date"></p>
+
+<script>
+    function showDate() {
+        const today = new Date();
+        document.getElementById("date").innerHTML = today.toDateString();
+    }
+</script>
+
+</body>
+</html>

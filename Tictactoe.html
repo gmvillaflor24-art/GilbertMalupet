@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffe6f0, #fff5f8);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 320px;
+  height: 500px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+#toggle {
+  display: none;
+}
+
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  padding: 30px;
+  box-sizing: border-box;
+  transition: 0.6s ease;
+}
+
+.screen1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen2 {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  
+}
+
+#toggle:checked ~ .screen1 {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+
+}
+
+#toggle:checked ~ .screen2 {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.heart {
+  font-size: 40px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.cat {
+  font-size: 60px;
+}
+
+.small {
+  font-size: 14px;
+  color: #888;
+  margin-top: 10px;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 150px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  position: absolute;
+}
+
+.yes {
+  background: linear-gradient(45deg, #ff3366, #ff6699);
+  color: white;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.no {
+  background: white;
+  color: #bbb;
+  border: 1px solid #eee;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: 0.2s;
+}
+
+/* Message Card */
+.message-card {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fbfafa;
+  border-radius: 20px;
+  padding: 25px;
+  box-sizing: border-box;
+  text-align: center;
+  transition: 0.6s ease;
+}
+
+.message-card img {
+  width: 200px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.message-card h2 {
+  color: #ff3366;
+}
+
+.show-message {
+  bottom: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <input type="checkbox" id="toggle">
+
+  <!-- First Screen -->
+  <label for="toggle" class="screen screen1">
+    <div class="heart">💌❤️</div>
+    <h1>Hello! I have something to tell you</h1>
+    <p style="color:#ff4d88;">Tap anywhere to open</p>
+  </label>
+
+  <!-- Second Screen -->
+  <div class="screen screen2">
+    <div class="cat">💌</div>
+    <h1>Will you be my Valentine?</h1>
+    <div class="small">I promise to make you very happy ❤️</div>
+
+    <div class="buttons">
+      <button class="btn yes" id="yesBtn">Yes 🥰</button>
+      <button class="btn no" id="noBtn">No 🥺</button>
+    </div>
+  </div>
+
+  <!-- Message Card -->
+  <div class="message-card" id="messageCard">
+    <img src="https://i.pinimg.com/originals/4d/f2/d1/4df2d17ee76998ebf443e18d3b5d3d81.jpg" alt="cute">
+    <h2>YAYYY!!! 💖</h2>
+    <p>You just made me the happiest person alive!  
+    I can't wait to spend Valentine's Day with you 🥰🌹</p>
+  </div>
+
+</div>
+
+<!-- Confetti Canvas -->
+<canvas id="confettiCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const container = document.querySelector(".buttons");
+const messageCard = document.getElementById("messageCard");
+
+// Move "No" button around
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+function moveButton() {
+  const maxX = container.clientWidth - noBtn.offsetWidth;
+  const maxY = container.clientHeight - noBtn.offsetHeight;
+  const randomX = Math.floor(Math.random() * maxX);
+  const randomY = Math.floor(Math.random() * maxY);
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+}
+
+// Show message card
+yesBtn.addEventListener("click", function() {
+  messageCard.classList.add("show-message");
+  createConfetti();
+  confettiInterval = setInterval(drawConfetti, 20);
+  setTimeout(() => clearInterval(confettiInterval), 5000);
+});
+
+// Confetti script
+const canvas = document.getElementById('confettiCanvas');
+const ctx = canvas.getContext('2d');
+let confettiParticles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function createConfetti() {
+  confettiParticles = [];
+  for (let i = 0; i < 150; i++) {
+    confettiParticles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 50 + 10,
+      color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+      tilt: Math.random() * 10 - 10,
+      tiltAngleIncrement: Math.random() * 0.07 + 0.05,
+      tiltAngle: 0
+    });
+  }
+}
+
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confettiParticles.forEach(p => {
+    ctx.beginPath();
+    ctx.lineWidth = p.r / 2;
+    ctx.strokeStyle = p.color;
+    ctx.moveTo(p.x + p.tilt + p.r / 4, p.y);
+    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 4);
+    ctx.stroke();
+  });
+  updateConfetti();
+}
+
+function updateConfetti() {
+  confettiParticles.forEach((p, i) => {
+    p.tiltAngle += p.tiltAngleIncrement;
+    p.y += (Math.cos(p.d) + 3 + p.r / 2) * 0.5;
+    p.x += Math.sin(p.d) * 0.5;
+    p.tilt = Math.sin(p.tiltAngle) * 15;
+    if (p.y > canvas.height) {
+      confettiParticles[i] = {
+        x: Math.random() * canvas.width,
+        y: -10,
+        r: p.r,
+        d: p.d,
+        color: p.color,
+        tilt: p.tilt,
+        tiltAngleIncrement: p.tiltAngleIncrement,
+        tiltAngle: p.tiltAngle
+      };
+    }
+  });
+}
+</script>
+
+</body>
+</html>
